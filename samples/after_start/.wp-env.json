@@ -1,0 +1,34 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/wp-env.json",
+  "core": null,
+  "plugins": [
+    "https://downloads.wordpress.org/plugin/custom-post-type-ui.1.19.2.zip",
+    "https://downloads.wordpress.org/plugin/advanced-custom-fields.6.8.4.zip",
+    "https://downloads.wordpress.org/plugin/duplicate-post.4.7.zip",
+    "https://downloads.wordpress.org/plugin/safe-svg.2.4.0.zip",
+    "https://downloads.wordpress.org/plugin/simple-custom-post-order.2.8.1.zip",
+    "https://downloads.wordpress.org/plugin/wordpress-importer.0.9.5.zip",
+    "https://downloads.wordpress.org/plugin/regenerate-thumbnails.3.1.6.zip",
+    "https://downloads.wordpress.org/plugin/user-switching.1.12.0.zip",
+    "https://downloads.wordpress.org/plugin/user-role-editor.4.65.zip",
+    "https://downloads.wordpress.org/plugin/icon-block.2.0.0.zip",
+    "https://downloads.wordpress.org/plugin/loco-translate.2.8.5.zip",
+    "./plugins/custom-blocks"
+  ],
+  "themes": [
+    "./my_theme"
+  ],
+  "port": 4013,
+  "config": {
+    "WP_DEBUG": true,
+    "SCRIPT_DEBUG": true,
+    "WP_DEBUG_DISPLAY": false,
+    "FS_METHOD": "direct",
+    "WP_ENVIRONMENT_TYPE": "development"
+  },
+  "mappings": {
+  },
+  "lifecycleScripts": {
+    "afterStart": "./after_start.sh"
+  }
+}
