@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/wp-env.json",
+  "core": null,
+  "plugins": [
+    "./demo-block"
+  ],
+  "port": 4013,
+  "config": {
+    "WP_DEBUG": true,
+    "SCRIPT_DEBUG": true,
+    "WP_DEBUG_DISPLAY": true,
+    "FS_METHOD": "direct",
+    "WP_ENVIRONMENT_TYPE": "development"
+  }
+}

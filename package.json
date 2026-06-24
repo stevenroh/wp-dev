@@ -1,0 +1,20 @@
+{
+  "name": "wp-dev",
+  "version": "1.0.0",
+  "description": "Scripts, tools and snippets for WP dev",
+  "homepage": "https://github.com/stevenroh/wp-dev#readme",
+  "bugs": {
+    "url": "https://github.com/stevenroh/wp-dev/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/stevenroh/wp-dev.git"
+  },
+  "license": "ISC",
+  "author": "Steven Roh",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
