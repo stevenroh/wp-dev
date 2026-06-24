@@ -5,6 +5,7 @@
     "./demo-block"
   ],
   "port": 4013,
+  "testsEnvironment": false,
   "config": {
     "WP_DEBUG": true,
     "SCRIPT_DEBUG": true,
