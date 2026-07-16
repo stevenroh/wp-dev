@@ -4,6 +4,10 @@
   "plugins": [
     "./demo-block"
   ],
+  "themes": [
+    "https://downloads.wordpress.org/theme/frost.1.0.10.zip",
+    "./themes/frost-child"
+  ],
   "port": 4013,
   "testsEnvironment": false,
   "config": {
@@ -12,5 +16,8 @@
     "WP_DEBUG_DISPLAY": true,
     "FS_METHOD": "direct",
     "WP_ENVIRONMENT_TYPE": "development"
+  },
+  "lifecycleScripts": {
+    "afterStart": "bash after-start.sh"
   }
 }
