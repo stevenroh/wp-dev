@@ -77,7 +77,7 @@ add_action( 'init', 'frost_child_unregister_patterns', 100 );
  */
 function frost_child_unregister_blocks() {
 	$blocks = array(
-		'core/image',
+		'demo-block/demo-block',
 		// 'frost/block-name',
 	);
 
