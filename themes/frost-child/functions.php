@@ -10,6 +10,21 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * Register a custom block pattern category for child theme patterns.
+ *
+ * Must run before theme patterns are auto-registered (init priority 10).
+ *
+ * @link https://developer.wordpress.org/reference/functions/register_block_pattern_category/
+ */
+function frost_child_register_pattern_categories() {
+	register_block_pattern_category(
+		'frost-child',
+		array( 'label' => __( 'Frost Child', 'frost-child' ) )
+	);
+}
+add_action( 'init', 'frost_child_register_pattern_categories', 5 );
+
+/**
  * Enqueue parent and child theme stylesheets.
  *
  * The parent "Frost" theme is a block theme and registers its own styles via
