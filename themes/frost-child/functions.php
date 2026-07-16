@@ -53,6 +53,23 @@ function frost_child_unregister_patterns() {
 		// 'frost/cta-button',
 		// 'frost/hero-one-column',
 		// 'frost/posts-grid',
+		// Frost Footer patterns (dark and light variants).
+		"frost/footer-default-dark",
+		"frost/footer-default",
+		"frost/footer-mega-dark",
+		"frost/footer-mega",
+		"frost/footer-stacked-dark",
+		"frost/footer-stacked",
+		"frost/footer-three-columns-dark",
+		"frost/footer-three-columns",
+		"frost/footer-two-columns-dark",
+		// Frost pricing patterns (dark and light variants).
+		"frost/pricing-four-columns-dark",
+		"frost/pricing-four-columns",
+		"frost/pricing-three-columns-dark",
+		"frost/pricing-three-columns",
+		"frost/pricing-two-columns-dark",
+		"frost/pricing-two-columns-main",
 	);
 
 	$registry = WP_Block_Patterns_Registry::get_instance();
@@ -90,3 +107,41 @@ function frost_child_unregister_blocks() {
 	}
 }
 add_action( 'init', 'frost_child_unregister_blocks', 100 );
+
+function frost_child_unregister_style_variations( $response, $handler, $request ) {
+    // Only target the theme style *variations* list endpoint,
+    // not the singular /themes/{stylesheet} endpoint (associative array).
+    if ( ! preg_match( '#^/wp/v2/global-styles/themes/[^/]+/variations/?$#', $request->get_route() ) ) {
+        return $response;
+    }
+
+    $data = $response instanceof WP_REST_Response ? $response->get_data() : $response;
+
+    if ( ! is_array( $data ) || empty( $data ) ) {
+        return $response;
+    }
+
+    // Titles as they appear in each style's theme.json ("title" field),
+    // case-insensitive since that's the only reliable field here.
+    $variations_to_remove = [
+        'graphite', 'green', 'magenta', 'orange', 'purple', 'red', 'teal',
+    ];
+
+    $filtered = array_values(
+        array_filter(
+            $data,
+            static function ( $variation ) use ( $variations_to_remove ) {
+                $title = strtolower( (string) ( $variation['title'] ?? '' ) );
+                return ! in_array( $title, $variations_to_remove, true );
+            }
+        )
+    );
+
+    if ( $response instanceof WP_REST_Response ) {
+        $response->set_data( $filtered );
+        return $response;
+    }
+
+    return $filtered;
+}
+add_filter( 'rest_request_after_callbacks', 'frost_child_unregister_style_variations', 10, 3 );
