@@ -19,3 +19,7 @@ npm install @wordpress/scripts --save-dev
 ```bash
 npx @wordpress/create-block@latest
 ```
+
+## Agent skills
+
+npx skills add WordPress/agent-skills --skill wp-block-development wp-block-themes
